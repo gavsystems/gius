@@ -250,23 +250,42 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <!-- content -->
     <div class="tabpanel" role="tabpanel" id="p-content" aria-labelledby="t-content">
       <div class="field"><span class="flabel" id="l-type">סוג המודעה</span><div class="types" id="types" role="group" aria-labelledby="l-type"></div></div>
-      <div class="field hidden" id="ref-var"><span class="flabel" id="l-refvar">סגנון המודעה</span>
-        <div class="cards c2" role="group" aria-labelledby="l-refvar">
-          <button type="button" data-v="refjob" aria-pressed="true"><b>מודעת משרה</b><small>תפקיד, שלוש נקודות וכפתור לקורות חיים</small></button>
-          <button type="button" data-v="referral" aria-pressed="false"><b>הודעה כללית</b><small>כותרת קצרה והנעה לפעולה</small></button>
+      <div class="field hidden" id="ref-var"><span class="flabel" id="l-refvar">חטיבה</span>
+        <div class="cards c3" role="group" aria-labelledby="l-refvar">
+          <button type="button" data-v="refexp" aria-pressed="false"><b>גב אקספרט</b><small>מוקדים: תמונה ובונוס</small></button>
+          <button type="button" data-v="refjob" aria-pressed="true"><b>גב צפון</b><small>משרה מקצועית</small></button>
+          <button type="button" data-v="referral" aria-pressed="false"><b>הודעה כללית</b><small>כותרת והנעה לפעולה</small></button>
         </div>
-        <p class="hint">במודעות חבר מביא חבר לא רושמים סכום או מענק.</p>
+        <p class="hint" id="ref-note"></p>
       </div>
       <div class="note" id="sample-note">
         <p>זה טקסט לדוגמה. החליפו אותו בפרטים שלכם.</p>
         <button class="linkbtn" id="clear-all">ניקוי הכל</button>
       </div>
+      <div class="field" data-f="focus"><span class="flabel" id="l-focus">מה במרכז המודעה</span>
+        <div class="cards c2" id="focus-cards" role="group" aria-labelledby="l-focus">
+          <button type="button" data-v="amount" aria-pressed="true"><b>הסכום</b><small>תמונת המוקד ברקע וכרטיס בונוס גדול</small></button>
+          <button type="button" data-v="photo" aria-pressed="false"><b>התמונה</b><small>תמונה גדולה ועיגול בונוס</small></button>
+        </div></div>
+      <div class="field" data-f="photoBtn"><span class="flabel">תמונת המוקד או העובדים</span>
+        <button class="btn-outline" id="exp-photo" type="button" style="padding:8px 14px">העלאת תמונה</button>
+        <p class="hint">תמונה אמיתית מהמוקד עובדת הכי טוב. אפשר להחליף או להסיר אותה גם בלשונית האובייקט.</p></div>
       <div class="field" data-f="eyebrow"><label class="flabel" for="f-eyebrow" id="lb-eyebrow"><span class="lt">כותרת מקדימה</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-eyebrow"></div>
       <div class="field" data-f="pre"><label class="flabel" for="f-pre"><span class="lt">שורה מעל התפקיד</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-pre" placeholder="למשל: דרוש/ה"></div>
       <div class="field" data-f="role"><label class="flabel" for="f-role" id="lb-role"><span class="lt">שם התפקיד</span></label><input type="text" id="f-role" dir="auto">
         <div class="quick hidden" id="role-quick"></div><p class="hint hidden" id="role-hint"></p></div>
+      <div class="field" data-f="hl"><label class="flabel" for="f-hl"><span class="lt">המשך הכותרת, בצבע</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-hl" placeholder="למשל: למוקד ישראכרט"></div>
       <div class="field" data-f="label"><label class="flabel" for="f-label"><span class="lt">שורה מתחת למספר</span></label><input type="text" id="f-label"></div>
       <div class="field" data-f="desc"><label class="flabel" for="f-desc" id="lb-desc"><span class="lt">תיאור קצר</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-desc"></div>
+      <div class="field" data-f="bonus"><label class="flabel" for="f-bonus"><span class="lt">סכום הבונוס</span></label><input type="text" id="f-bonus" dir="ltr" inputmode="numeric" placeholder="4,000">
+        <p class="hint">מספר בלבד. הכלי מוסיף את סימן השקל.</p></div>
+      <div class="field" data-f="bonusTop"><label class="flabel" for="f-bonusTop"><span class="lt">שורה מעל הסכום</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-bonusTop" placeholder="למשל: הפנייה אושרה / בונוס של"></div>
+      <div class="field" data-f="bonusSub"><label class="flabel" for="f-bonusSub"><span class="lt">שורה מתחת לסכום</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-bonusSub" placeholder="למשל: או מתנות באותו שווי"></div>
+      <div class="field" data-f="loc"><label class="flabel" for="f-loc"><span class="lt">מיקום המוקד</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-loc" placeholder="למשל: צ׳ק פוסט, חיפה"></div>
+      <div class="field" data-f="promo"><label class="flabel" for="f-promo"><span class="lt">משך המבצע</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-promo" placeholder="למשל: מבצע ל-3 שבועות"></div>
+      <div class="field" data-f="until"><label class="flabel" for="f-until"><span class="lt">תוקף</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-until" placeholder="למשל: עד 10.12"></div>
+      <div class="field" data-f="subLabel"><label class="flabel" for="f-subLabel"><span class="lt">שורת ההגשה</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-subLabel" placeholder="למשל: הגשת קורות חיים דרך האתר בלבד"></div>
+      <div class="field" data-f="subBrand"><label class="flabel" for="f-subBrand"><span class="lt">שם האתר להגשה</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-subBrand" dir="auto" placeholder="למשל: Magnetex"></div>
       <div class="field" data-f="jobno"><label class="flabel" for="f-jobno"><span class="lt">מספר משרה</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-jobno" dir="ltr" inputmode="numeric"></div>
       <div class="field" data-f="feats">
         <span class="flabel">שלוש נקודות על התפקיד</span>
@@ -285,7 +304,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
         <div class="quick" id="tag-quick"><span class="ql">הוספה מהירה:</span></div>
       </div>
       <div class="field" data-f="contact"><label class="flabel" for="f-contact">פרטי קשר<span class="opt">(לא חובה)</span></label><input type="text" id="f-contact" dir="auto"></div>
-      <div class="field" data-f="ctaq"><label class="flabel" for="f-ctaq"><span class="lt">שאלה בכפתור התחתון</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-ctaq" placeholder="למשל: מכירים מועמד/ת מתאים/ה?"></div>
+      <div class="field" data-f="ctaq"><label class="flabel" for="f-ctaq" id="lb-ctaq"><span class="lt">שאלה בכפתור התחתון</span><span class="opt">(לא חובה)</span></label><input type="text" id="f-ctaq" placeholder="למשל: מכירים מועמד/ת מתאים/ה?"></div>
       <div class="field" data-f="cta">
         <label class="flabel" for="f-cta" id="lb-cta"><span class="lt">הנעה לפעולה</span><span class="opt">(לא חובה)</span></label>
         <input type="text" id="f-cta" placeholder="למשל: שלחו קו״ח">
@@ -2830,16 +2849,24 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
         feats:[{i:'settings',t:'תכנון, פיתוח ואינטגרציה של מערכות תוכנה'},{i:'server',t:'עבודה בסביבות מורכבות'},{i:'braces',t:'פיתוח תוכנה ברמת מערכת'}],
         ctaq:'מכירים מועמד/ת מתאים/ה?',cta:'שלחו לנו קורות חיים',contact:'gav.co.il/jobs'}}
   };
-  const REF_TYPES=['referral','refjob'];
+  TYPES.refexp={label:'חבר מביא חבר',icon:'headset',hidden:true,jobs:true,main:'grad',eb:'pill',
+      fields:['focus','photoBtn','eyebrow','role','hl','desc','bonus','bonusTop','bonusSub','loc','promo','until','subLabel','subBrand','ctaq','cta'],
+      L:{eyebrow:'תגית',role:'כותרת',desc:'שורת משנה',ctaq:'שורה תחתונה, פתיחה',cta:'שורה תחתונה, המשך בצבע'},ctaHint:'למשל: שתפו איתו את הפוסט',
+      d:{eyebrow:'חבר מביא חבר',role:'חבר מביא חבר',hl:'למוקד ישראכרט',desc:'',bonus:'4,000',bonusTop:'הפנייה אושרה',bonusSub:'או מתנות באותו שווי',
+        loc:'צ׳ק פוסט, חיפה',promo:'מבצע ל-3 שבועות',until:'עד 10.12',subLabel:'הגשת קורות חיים דרך האתר בלבד',subBrand:'Magnetex',
+        ctaq:'כבר חשבתם על מישהו?',cta:'שתפו איתו את הפוסט'}};
+  TYPES.refjob.L.ctaq='שאלה בכפתור התחתון';
+  const REF_TYPES=['referral','refjob','refexp'];
+  const REF_NOTE={refexp:'גב אקספרט: מוקדים. מודעה עם תמונה של המוקד ובונוס על הפניה.',refjob:'גב צפון: משרה מקצועית. לא רושמים סכום או מענק.',referral:'הודעה קצרה בלי משרה מסוימת.'};
   const FEAT_DEF=['settings','server','braces'];
   const QUICK_TAGS=['DevOps','AI','Data','Cyber','QA','Full Stack','שירות לקוחות','מכירות','תמיכה טכנית'];
   const QUICK_CTA=['שלחו קו״ח','להגשת מועמדות','לפרטים נוספים'];
   const QUICK_NUM=[['+38','שנים של טכנולוגיה.'],['+1,200','מומחים ומומחיות.'],['+200','לקוחות.'],['Top 10','בדירוג BDI.']];
   const QUICK_HOL=[['ראש השנה','שנה טובה'],['חנוכה','חנוכה שמח'],['פסח','חג פסח שמח'],['יום העצמאות','יום עצמאות שמח'],['יום האישה','יום האישה הבינלאומי'],['שנה אזרחית','שנה אזרחית טובה']];
   const MAX_JOBS=6;
-  const TEXT_KEYS=['eyebrow','pre','role','label','desc','jobno','person','tags','list','feats','ctaq','contact','cta'];
+  const TEXT_KEYS=['eyebrow','pre','role','hl','label','desc','bonus','bonusTop','bonusSub','loc','promo','until','subLabel','subBrand','jobno','person','tags','list','feats','ctaq','contact','cta'];
 
-  const state={type:'job',sample:true,size:'square',layout:'side',bg:'classic',logo:'white',platform:'instagram',icon:'key',auto:false,
+  const state={expFocus:'amount',type:'job',sample:true,size:'square',layout:'side',bg:'classic',logo:'white',platform:'instagram',icon:'key',auto:false,
     custom:null,useCustom:false,photo:null,usePhoto:false,photoShape:'circle',qrOn:false,qrUrl:'',extra:'',captions:{},capTab:'facebook'};
   function loadTexts(d){for(const k of TEXT_KEYS){const v=d[k];state[k]=Array.isArray(v)?JSON.parse(JSON.stringify(v)):(v||'');}if(!Array.isArray(state.tags))state.tags=[];if(!Array.isArray(state.list))state.list=[];if(!Array.isArray(state.feats))state.feats=[];padFeats();}
   function padFeats(){for(let i=0;i<3;i++){if(!state.feats[i]||typeof state.feats[i]!=='object')state.feats[i]={i:FEAT_DEF[i],t:''};}state.feats.length=3;}
@@ -2875,7 +2902,7 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
 
   /* ---------- content ---------- */
   const XSVG='<svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
-  const F={eyebrow:$('f-eyebrow'),pre:$('f-pre'),jobno:$('f-jobno'),ctaq:$('f-ctaq'),role:$('f-role'),label:$('f-label'),desc:$('f-desc'),person:$('f-person'),contact:$('f-contact'),cta:$('f-cta')};
+  const F={hl:$('f-hl'),bonus:$('f-bonus'),bonusTop:$('f-bonusTop'),bonusSub:$('f-bonusSub'),loc:$('f-loc'),promo:$('f-promo'),until:$('f-until'),subLabel:$('f-subLabel'),subBrand:$('f-subBrand'),eyebrow:$('f-eyebrow'),pre:$('f-pre'),jobno:$('f-jobno'),ctaq:$('f-ctaq'),role:$('f-role'),label:$('f-label'),desc:$('f-desc'),person:$('f-person'),contact:$('f-contact'),cta:$('f-cta')};
   const cache={};
   function saveTexts(){const o={sample:state.sample};for(const k of TEXT_KEYS)o[k]=JSON.parse(JSON.stringify(state[k]));return o;}
   function fillFields(){for(const k in F)F[k].value=state[k]||'';renderTags();renderList();renderFeats();$('sample-note').classList.toggle('hidden',!state.sample);}
@@ -2897,6 +2924,9 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
   let lastRef='refjob';
   const groupOf=k=>REF_TYPES.includes(k)?'referral':k;
   $('ref-var').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>switchType(b.dataset.v)));
+  $('focus-cards').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    state.expFocus=b.dataset.v;$('focus-cards').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));changed();}));
+  $('exp-photo').addEventListener('click',()=>$('photo-file').click());
 
   function switchType(k){
     if(k===state.type)return;
@@ -2918,6 +2948,8 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
     for(const [kk,b] of Object.entries(typeBtns))b.setAttribute('aria-pressed',String(kk===groupOf(state.type)));
     $('ref-var').classList.toggle('hidden',!REF_TYPES.includes(state.type));
     $('ref-var').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===state.type)));
+    $('ref-note').textContent=REF_NOTE[state.type]||'';
+    $('lb-ctaq').querySelector('.lt').textContent=t.L.ctaq||'שאלה בכפתור התחתון';
     F.role.dir=state.type==='job'||state.type==='numbers'?'auto':'rtl';
     const q=$('role-quick');q.innerHTML='';
     const set=state.type==='numbers'?QUICK_NUM:state.type==='holiday'?QUICK_HOL:null;
@@ -3044,10 +3076,10 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
     k=>{state.layout=k;changed();});
   function effLayout(){return state.size==='story'?'center':state.size==='wide'?'side':state.layout;}
   function syncLayoutUI(){
-    const fixed=state.type==='refjob',forced=state.size!=='square',eff=effLayout(),keys=['center','side'];
+    const fixed=state.type==='refjob'||state.type==='refexp',forced=state.size!=='square',eff=effLayout(),keys=['center','side'];
     [...$('layouts').children].forEach((b,i)=>{b.setAttribute('aria-pressed',String(!fixed&&keys[i]===eff));b.disabled=fixed||(forced&&keys[i]!==eff);});
     const note=$('lay-note');note.classList.toggle('hidden',!forced&&!fixed);
-    note.textContent=fixed?'למודעת משרה של חבר מביא חבר יש מבנה קבוע.':state.size==='story'?'בגודל אנכי המבנה תמיד ממורכז.':state.size==='wide'?'בגודל אופקי המבנה תמיד מיושר לצד, כי הבאנר נמוך.':'';
+    note.textContent=fixed?'למודעות חבר מביא חבר יש מבנה קבוע. בגב אקספרט בוחרים מה במרכז בלשונית התוכן.':state.size==='story'?'בגודל אנכי המבנה תמיד ממורכז.':state.size==='wide'?'בגודל אופקי המבנה תמיד מיושר לצד, כי הבאנר נמוך.':'';
   }
   cardGroup($('logos'),[['white','לבן'],['black','שחור']],state.logo,(k,v)=>
     `<span class="logo-sw" style="background:${k==='white'?'#0B0D2A':'#FFFFFF'}"><img src="${k==='white'?ASSETS.logoWhite:ASSETS.logoBlack}" alt=""></span><b>${v}</b>`,
@@ -3138,6 +3170,7 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
     for(const [key,b] of Object.entries(iconBtns))b.setAttribute('aria-pressed',String(key===k));
     $('uploaded').classList.toggle('hidden',!(state.useCustom&&state.custom));
     $('ph-uploaded').classList.toggle('hidden',!(state.usePhoto&&state.photo));
+    $('exp-photo').textContent=(state.usePhoto&&state.photo)?'החלפת התמונה':'העלאת תמונה';
   }
 
   /* AI prompt */
@@ -3580,9 +3613,224 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
     c.restore();
     c.save();rr(c,x,y,w,h,rad);c.lineWidth=Math.max(2,3.4*k);c.strokeStyle=gradStroke(c,x,x+w);if(!light){c.shadowColor='rgba(155,107,255,.85)';c.shadowBlur=26*k;}c.stroke();c.restore();
   }
+  function hexA(h,a){h=String(h).replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');const n=parseInt(h,16);if(isNaN(n))return `rgba(7,8,31,${a})`;return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+  function coverImg(c,img,x,y,w,h){const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,s=Math.max(w/iw,h/ih),dw=iw*s,dh=ih*s;c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);}
+  function drawBleed(c,img,W,H,shape,light,k){
+    const base=BGS[state.bg].base,clip=new Path2D(),edge=new Path2D();let bx,by,bw,bh;
+    if(shape==='side'){
+      const x0=W*.46,yb=H*.6;
+      edge.moveTo(x0+W*.03,-2);edge.bezierCurveTo(x0-W*.08,yb*.32,x0+W*.07,yb*.66,x0-W*.02,yb);
+      clip.moveTo(x0+W*.03,-2);clip.bezierCurveTo(x0-W*.08,yb*.32,x0+W*.07,yb*.66,x0-W*.02,yb);clip.lineTo(W,yb);clip.lineTo(W,-2);clip.closePath();
+      bx=x0-W*.08;by=0;bw=W-bx;bh=yb;
+    }else{
+      const yb=H*.36;
+      edge.moveTo(-2,yb);edge.bezierCurveTo(W*.3,yb-H*.05,W*.7,yb+H*.03,W+2,yb-H*.03);
+      clip.moveTo(-2,-2);clip.lineTo(W+2,-2);clip.lineTo(W+2,yb-H*.03);clip.bezierCurveTo(W*.7,yb+H*.03,W*.3,yb-H*.05,-2,yb);clip.closePath();
+      bx=0;by=0;bw=W;bh=yb+H*.03;
+    }
+    c.save();c.clip(clip);coverImg(c,img,bx,by,bw,bh);
+    let g=c.createLinearGradient(0,by+bh*.62,0,by+bh);g.addColorStop(0,hexA(base,0));g.addColorStop(1,hexA(base,light?.55:.75));c.fillStyle=g;c.fillRect(bx,by,bw,bh);
+    if(shape==='side'){g=c.createLinearGradient(bx,0,bx+W*.16,0);g.addColorStop(0,hexA(base,light?.5:.7));g.addColorStop(1,hexA(base,0));c.fillStyle=g;c.fillRect(bx,by,W*.16,bh);}
+    if(!light){c.fillStyle='rgba(60,30,150,.16)';c.fillRect(bx,by,bw,bh);}
+    c.restore();
+    c.save();c.lineWidth=Math.max(2,4*k);c.strokeStyle=shape==='side'?(()=>{const q=c.createLinearGradient(0,0,0,H*.6);q.addColorStop(0,G1);q.addColorStop(.5,G2);q.addColorStop(1,G3);return q;})():gradStroke(c,0,W);
+    if(!light){c.shadowColor='rgba(155,107,255,.95)';c.shadowBlur=22*k;}c.stroke(edge);c.restore();
+  }
+
+  /* ---------- Gav Expert referral ---------- */
+  const isNum=b=>/^[\d,.\s]+$/.test(b);
+  function icPin(c,cx,cy,s,col){c.save();c.strokeStyle=col;c.lineWidth=Math.max(1.5,s*.12);c.lineJoin='round';c.beginPath();c.moveTo(cx,cy+s*.5);c.bezierCurveTo(cx-s*.62,cy-s*.02,cx-s*.42,cy-s*.52,cx,cy-s*.52);c.bezierCurveTo(cx+s*.42,cy-s*.52,cx+s*.62,cy-s*.02,cx,cy+s*.5);c.closePath();c.stroke();c.beginPath();c.arc(cx,cy-s*.12,s*.15,0,Math.PI*2);c.stroke();c.restore();}
+  function icCal(c,cx,cy,s,col){c.save();c.strokeStyle=col;c.lineWidth=Math.max(1.5,s*.11);c.lineCap='round';rr(c,cx-s*.45,cy-s*.34,s*.9,s*.8,s*.14);c.stroke();c.beginPath();c.moveTo(cx-s*.45,cy-s*.06);c.lineTo(cx+s*.45,cy-s*.06);c.moveTo(cx-s*.2,cy-s*.5);c.lineTo(cx-s*.2,cy-s*.24);c.moveTo(cx+s*.2,cy-s*.5);c.lineTo(cx+s*.2,cy-s*.24);c.stroke();c.restore();}
+  function icCheck(c,cx,cy,s,col){c.save();c.strokeStyle=col;c.lineWidth=Math.max(1.5,s*.11);c.lineCap='round';c.lineJoin='round';c.beginPath();c.arc(cx,cy,s*.45,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(cx-s*.2,cy);c.lineTo(cx-s*.05,cy+s*.15);c.lineTo(cx+s*.22,cy-s*.14);c.stroke();c.restore();}
+  function icShare(c,cx,cy,s,col,bg){c.save();c.strokeStyle=col;c.lineWidth=Math.max(1.5,s*.1);const p=[[cx+s*.3,cy-s*.32],[cx-s*.3,cy],[cx+s*.3,cy+s*.32]];c.beginPath();c.moveTo(...p[0]);c.lineTo(...p[1]);c.lineTo(...p[2]);c.stroke();p.forEach(q=>{c.beginPath();c.arc(q[0],q[1],s*.14,0,Math.PI*2);c.fillStyle=bg;c.fill();c.stroke();});c.restore();}
+  function expTop(c,W,k,pad,y,light,solid,logoX){
+    const logo=logoImg(),lh=44*k,ph=60*k;
+    if(logo.complete&&logo.naturalWidth){const lw=logo.naturalWidth*lh/logo.naturalHeight;c.drawImage(logo,logoX==null?pad:logoX,y+(ph-lh)/2,lw,lh);}
+    const eb=state.eyebrow.trim();if(!eb)return ph;
+    const s=26*k,ic=ph*.62;font(c,700,s);const tw=c.measureText(eb).width,pw=tw+ic+s*1.6,x=W-pad,dark=solid&&light;
+    rr(c,x-pw,y,pw,ph,ph/2);c.fillStyle=dark?'#14163A':light?'#FFFFFF':'rgba(255,255,255,.08)';c.fill();
+    if(!dark){c.save();rr(c,x-pw,y,pw,ph,ph/2);c.lineWidth=Math.max(1.5,2.4*k);c.strokeStyle=light?'rgba(91,63,217,.4)':'rgba(255,255,255,.3)';c.stroke();c.restore();}
+    drawIconImg(c,'gift',x-s*.6-ic/2,y+ph/2,ic*1.45);
+    font(c,700,s);c.fillStyle=light&&!dark?'#14163A':'#FFFFFF';c.textAlign='right';c.direction='rtl';c.fillText(eb,x-s*.6-ic-s*.3,y+ph/2+s*.36);
+    return ph;
+  }
+  function expTitle(c,k,box,align,light,f){
+    const ink=light?'#14163A':'#FFFFFF',center=align==='center',anchor=center?box.cx:box.right;
+    const r=state.role.trim(),hl=state.hl.trim(),d=state.desc.trim();
+    let s=(box.s||104)*k*f,L1=[],L2=[];
+    for(let n=0;n<30;n++){font(c,900,s);L1=r?wrap(c,r,box.w):[];L2=hl?wrap(c,hl,box.w):[];if(L1.length+L2.length<=3&&[...L1,...L2].every(l=>c.measureText(l).width<=box.w))break;s*=.93;}
+    const lh=s*1.06,ds=Math.max(24*k,36*k*f);font(c,700,ds);const DL=d?wrap(c,d,box.dw||box.w).slice(0,2):[];
+    const h=(L1.length+L2.length)*lh+(DL.length?14*k+DL.length*ds*1.3:0);
+    return {h,draw:t=>{
+      c.textAlign=center?'center':'right';font(c,900,s);let y=t;
+      L1.forEach(l=>{c.direction=hasHeb(l)?'rtl':'ltr';c.fillStyle=ink;c.fillText(l,anchor,y+s*.86);y+=lh;});
+      if(L2.length){const wmax=Math.max(...L2.map(l=>c.measureText(l).width)),x0=center?anchor-wmax/2:anchor-wmax;
+        L2.forEach(l=>{c.save();c.direction=hasHeb(l)?'rtl':'ltr';c.fillStyle=gradFor(c,x0,wmax,light);if(!light){c.shadowColor='rgba(155,107,255,.5)';c.shadowBlur=24*k;}c.fillText(l,anchor,y+s*.86);c.restore();y+=lh;});}
+      if(DL.length){y+=14*k;font(c,700,ds);c.fillStyle=ink;DL.forEach(l=>{c.direction=hasHeb(l)?'rtl':'ltr';c.fillText(l,anchor,y+ds*.95);y+=ds*1.3;});}
+    }};
+  }
+  function drawBonusCard(c,k,x,y,w,h,light,src){
+    const top=state.bonusTop.trim(),b=state.bonus.trim(),sub=state.bonusSub.trim(),num=b&&isNum(b),photo=state.usePhoto&&state.photo;
+    if(photo&&src&&'filter' in c){c.save();rr(c,x,y,w,h,32*k);c.clip();c.filter=`blur(${Math.round(16*k)}px)`;coverImg(c,state.photo,src.x,src.y,src.w,src.h);c.filter='none';c.restore();}
+    rr(c,x,y,w,h,32*k);c.fillStyle=light?'rgba(255,255,255,.78)':'rgba(14,10,44,.58)';c.fill();
+    c.save();rr(c,x,y,w,h,32*k);c.lineWidth=Math.max(1.5,2.6*k);c.strokeStyle=light?'rgba(91,63,217,.35)':'rgba(170,140,255,.6)';if(!light){c.shadowColor='rgba(155,107,255,.7)';c.shadowBlur=24*k;}c.stroke();c.restore();
+    const cx=x+w/2,maxW=w*.84;let sc=1;
+    const lay=()=>{const ts=32*k*sc,ns0=250*k*sc;font(c,900,ns0);let ns=ns0;if(b){while(c.measureText(b).width>maxW&&ns>20)ns*=.95,font(c,900,ns);}
+      const cs=num?ns*.8:0,ss=34*k*sc,H_=(top?ts*1.5:0)+(b?ns*.92:0)+(num?cs*.98:0)+(sub?ss*1.9:0);return{ts,ns,cs,ss,H_};};
+    let L=lay();while(L.H_>h*.86&&sc>.3){sc*=.93;L=lay();}
+    let t=y+(h-L.H_)/2;const ink=light?'#14163A':'#FFFFFF',green=light?'#0E9B7C':'#3EE6C1';
+    if(top){font(c,700,L.ts);const tw=c.measureText(top).width,ic=L.ts*1.1,g=L.ts*.4,tot=tw+ic+g,r=cx+tot/2;
+      icCheck(c,r-ic/2,t+L.ts*.55,ic,green);c.fillStyle=green;c.textAlign='right';c.direction='rtl';c.fillText(top,r-ic-g,t+L.ts*.9);t+=L.ts*1.5;}
+    const glow=()=>{if(!light){c.shadowColor='rgba(190,160,255,.95)';c.shadowBlur=34*k;}};
+    if(b){c.save();font(c,900,L.ns);c.fillStyle=light?'#2A1F8F':'#FFFFFF';glow();c.textAlign='center';c.direction='ltr';c.fillText(b,cx,t+L.ns*.8);c.restore();t+=L.ns*.92;}
+    if(num){c.save();font(c,900,L.cs);c.fillStyle=light?'#2A1F8F':'#FFFFFF';glow();c.textAlign='center';c.fillText('₪',cx,t+L.cs*.82);c.restore();t+=L.cs*.98;}
+    if(sub){font(c,600,L.ss);c.fillStyle=ink;c.textAlign='center';c.direction='rtl';c.fillText(sub,cx,t+L.ss*1.3,maxW);}
+  }
+  function drawBonusCircle(c,k,cx,cy,r){
+    const top=state.bonusTop.trim(),b=state.bonus.trim(),sub=state.bonusSub.trim(),num=b&&isNum(b);
+    c.save();c.shadowColor='rgba(40,20,90,.35)';c.shadowBlur=30*k;c.shadowOffsetY=8*k;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);
+    const g=c.createLinearGradient(cx-r,cy-r,cx+r,cy+r);g.addColorStop(0,'#E43FA8');g.addColorStop(.5,'#7B4DF0');g.addColorStop(1,'#22C7E8');c.fillStyle=g;c.fill();c.restore();
+    c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.lineWidth=Math.max(3,8*k);c.strokeStyle='#FFFFFF';c.stroke();
+    const ts=r*.14,ss=r*.12;let ns=r*.46;font(c,900,ns);
+    const lineW=()=>{font(c,900,ns);return c.measureText(b).width+(num?c.measureText('₪').width+ns*.12:0);};
+    while(b&&lineW()>r*1.55&&ns>8)ns*=.95;
+    font(c,700,ss);const SL=sub?wrap(c,sub,r*1.25).slice(0,2):[];
+    const H_=(top?ts*1.4:0)+(b?ns*.95:0)+SL.length*ss*1.25;let t=cy-H_/2;
+    c.fillStyle='#FFFFFF';c.textAlign='center';
+    if(top){font(c,700,ts);c.direction='rtl';c.fillText(top,cx,t+ts*.9);t+=ts*1.4;}
+    if(b){font(c,900,ns);const tw=lineW(),xr=cx+tw/2;c.direction='ltr';c.textAlign='right';c.fillText(b,xr,t+ns*.8);if(num){c.textAlign='left';c.fillText('₪',cx-tw/2,t+ns*.8);}t+=ns*.95;}
+    if(SL.length){font(c,700,ss);c.textAlign='center';c.direction='rtl';SL.forEach(l=>{c.fillText(l,cx,t+ss);t+=ss*1.25;});}
+  }
+  function chipW(c,s,text,icon){font(c,700,s);return c.measureText(text).width+(icon?s*1.45:0)+s*1.5;}
+  function drawChip(c,xr,y,h,s,text,o){
+    const w=chipW(c,s,text,o.icon);rr(c,xr-w,y,w,h,h/2);c.fillStyle=o.bg;c.fill();
+    if(o.stroke){c.save();rr(c,xr-w,y,w,h,h/2);c.lineWidth=Math.max(1,1.8*s/30);c.strokeStyle=o.stroke;c.stroke();c.restore();}
+    let tx=xr-s*.75;if(o.icon){o.icon(c,tx-s*.48,y+h/2,s*1.05,o.icol);tx-=s*1.45;}
+    font(c,700,s);c.fillStyle=o.col;c.textAlign='right';c.direction='rtl';c.fillText(text,tx,y+h/2+s*.36);return w;
+  }
+  function expChipsA(c,k,cx,y,light,xr){
+    const s=27*k,h=62*k,gap=14*k,dt=[state.promo.trim(),state.until.trim()].filter(Boolean).join(' | '),loc=state.loc.trim();
+    const items=[];if(loc)items.push({t:loc,icon:icPin,icol:light?'#0E8FB0':'#3FD6F2'});if(dt)items.push({t:dt,icon:icCal,icol:light?'#C2188F':'#F062C0'});
+    if(!items.length)return 0;
+    const ws=items.map(it=>chipW(c,s,it.t,true)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=xr!=null?xr:cx+tot/2;
+    items.forEach((it,i)=>{drawChip(c,x,y,h,s,it.t,{bg:light?'#FFFFFF':'rgba(255,255,255,.08)',stroke:light?'rgba(91,63,217,.3)':'rgba(255,255,255,.22)',col:light?'#14163A':'#FFFFFF',icon:it.icon,icol:it.icol});x-=ws[i]+gap;});
+    return h;
+  }
+  function drawSubmit(c,k,x,y,w,h,light,variant){
+    const lab=state.subLabel.trim(),br=state.subBrand.trim();if(!lab&&!br)return;
+    if(variant==='card'){
+      rr(c,x,y,w,h,26*k);c.fillStyle='#FFFFFF';c.fill();
+      c.save();rr(c,x,y,w,h,26*k);c.lineWidth=Math.max(2,5*k);c.strokeStyle=gradStroke(c,x,x+w);if(!light){c.shadowColor='rgba(155,107,255,.8)';c.shadowBlur=20*k;}c.stroke();c.restore();
+      const ls=Math.min(30*k,h*.24);let bs=Math.min(66*k,h*.5);font(c,900,bs);while(br&&c.measureText(br).width>w*.85&&bs>10){bs*=.95;font(c,900,bs);}
+      const both=lab&&br,cx=x+w/2;
+      if(lab){font(c,600,ls);c.fillStyle='#14163A';c.textAlign='center';c.direction='rtl';c.fillText(lab,cx,both?y+h*.36:y+h/2+ls*.36,w*.9);}
+      if(br){font(c,900,bs);const bw=c.measureText(br).width;c.fillStyle=gradFor(c,cx-bw/2,bw,true);c.textAlign='center';c.direction=hasHeb(br)?'rtl':'ltr';c.fillText(br,cx,both?y+h*.82:y+h/2+bs*.36);}
+    }else{
+      rr(c,x,y,w,h,24*k);c.fillStyle=light?'#0E0F2E':'rgba(255,255,255,.07)';c.fill();
+      if(!light){c.save();rr(c,x,y,w,h,24*k);c.lineWidth=Math.max(1.5,3*k);c.strokeStyle=gradStroke(c,x,x+w);c.shadowColor='rgba(155,107,255,.7)';c.shadowBlur=16*k;c.stroke();c.restore();}
+      const padx=36*k;
+      if(lab){let ls=Math.min(30*k,h*.26);font(c,700,ls);let L=wrap(c,lab,w*.46);while(L.length>2&&ls>10){ls*=.94;font(c,700,ls);L=wrap(c,lab,w*.46);}
+        const lh=ls*1.3,t=y+h/2-(L.length*lh)/2;c.fillStyle='#FFFFFF';c.textAlign='right';c.direction='rtl';L.forEach((l,i)=>c.fillText(l,x+w-padx,t+i*lh+ls*.95));}
+      if(br){let bs=Math.min(76*k,h*.62);font(c,900,bs);while(c.measureText(br).width>w*.44&&bs>10){bs*=.95;font(c,900,bs);}
+        const bw=c.measureText(br).width;c.fillStyle=gradFor(c,x+padx,bw,false);c.textAlign='left';c.direction=hasHeb(br)?'rtl':'ltr';
+        if(hasHeb(br)){c.textAlign='right';c.fillText(br,x+padx+bw,y+h/2+bs*.36);}else c.fillText(br,x+padx,y+h/2+bs*.36);}
+    }
+  }
+  function drawShare(c,k,cx,y,light,bg){
+    const q=state.ctaq.trim(),a=state.cta.trim();if(!q&&!a)return;
+    const s=29*k;font(c,800,s);const wq=q?c.measureText(q).width:0,wa=a?c.measureText(a).width:0,gap=s*.35,ic=s*1.05,tot=wq+wa+(q&&a?gap:0)+ic+gap;
+    let x=cx+tot/2;icShare(c,x-ic/2,y-s*.36,ic,light?'#5B3FD9':'#B9A6FF',bg);x-=ic+gap;
+    c.textAlign='right';c.direction='rtl';font(c,800,s);
+    if(q){c.fillStyle=light?'#14163A':'#FFFFFF';c.fillText(q,x,y);x-=wq+gap;}
+    if(a){c.fillStyle=gradFor(c,x-wa,wa,light);c.fillText(a,x,y);}
+  }
+  function photoFrame(c,k,x,y,w,h,light,rad){
+    const photo=state.usePhoto&&state.photo;
+    c.save();rr(c,x,y,w,h,rad);c.clip();
+    if(photo)coverImg(c,state.photo,x,y,w,h);
+    else{c.fillStyle=light?'#F1EEFF':'rgba(255,255,255,.05)';c.fillRect(x,y,w,h);drawObject(c,currentObject(),x+w/2,y+h*.46,Math.min(w,h)*.55,light);}
+    c.restore();
+    c.save();rr(c,x,y,w,h,rad);c.lineWidth=Math.max(2,5*k);c.strokeStyle=gradStroke(c,x,x+w);if(!light){c.shadowColor='rgba(155,107,255,.8)';c.shadowBlur=20*k;}c.stroke();c.restore();
+  }
+  function drawExpAmount(c,W,H,light){
+    const tall=H/W>1.4,k=W/1200*(tall?1.05:1),pad=56*k,base=BGS[state.bg].base,photo=state.usePhoto&&state.photo;
+    const P=tall?{top:H*.05,title:H*.1,band:[H*.2,H*.71],card:[H*.31,H*.665],cw:.76,chips:H*.69,sub:[H*.74,150*k],share:H*.865}
+               :{top:pad*.8,title:140*k,band:[H*.2,H*.72],card:[H*.355,H*.735],cw:.56,chips:H*.752,sub:[H*.825,108*k],share:H*.968};
+    const box={cx:W/2,w:W-pad*2,s:tall?112:100};
+    let f=1,T;for(let n=0;n<16;n++){T=expTitle(c,k,box,'center',light,f);if(P.title+T.h+40*k<=P.card[0]+60*k)break;f*=.93;}
+    lastFit=f;
+    const cardTop=Math.max(P.card[0],P.title+T.h+40*k),bandTop=P.title+T.h-30*k,bh=P.band[1]-bandTop;
+    drawBg(c,W,H,state.bg,[W/2,(cardTop+P.card[1])/2]);
+    const src={x:0,y:bandTop,w:W,h:bh};
+    if(photo){
+      const off=document.createElement('canvas');off.width=Math.round(W);off.height=Math.max(1,Math.round(bh));const o=off.getContext('2d');
+      coverImg(o,state.photo,0,0,off.width,off.height);
+      if(!light){o.fillStyle='rgba(50,25,130,.32)';o.fillRect(0,0,off.width,off.height);}
+      o.globalCompositeOperation='destination-in';
+      const m=o.createLinearGradient(0,0,0,off.height);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(.3,light?'rgba(0,0,0,.85)':'rgba(0,0,0,.8)');m.addColorStop(.62,light?'rgba(0,0,0,.85)':'rgba(0,0,0,.8)');m.addColorStop(1,'rgba(0,0,0,0)');
+      o.fillStyle=m;o.fillRect(0,0,off.width,off.height);
+      c.drawImage(off,0,bandTop);
+    }
+    expTop(c,W,k,pad,P.top,light,false);
+    T.draw(P.title);
+    const cw=W*P.cw;drawBonusCard(c,k,(W-cw)/2,cardTop,cw,P.card[1]-cardTop,light,src);
+    expChipsA(c,k,W/2,P.chips,light);
+    drawSubmit(c,k,pad,P.sub[0],W-pad*2,P.sub[1],light,'card');
+    drawShare(c,k,W/2,P.share,light,base);
+  }
+  function drawExpPhoto(c,W,H,light){
+    const tall=H/W>1.4,k=W/1200*(tall?1.05:1),pad=56*k,base=BGS[state.bg].base;
+    const P=tall?{top:H*.05,title:H*.1,pb:H*.6,minP:520*k,loc:H*.655,chips:H*.677,sub:[H*.74,140*k],share:H*.865,r:W*.17}
+               :{top:pad*.8,title:140*k,pb:H*.65,minP:300*k,loc:H*.715,chips:H*.742,sub:[H*.83,104*k],share:H*.968,r:W*.15};
+    const r=P.r,box={right:W-pad,w:W-pad*2,dw:W-pad*2-r*2,s:tall?112:100};
+    let f=1,T;for(let n=0;n<16;n++){T=expTitle(c,k,box,'right',light,f);if(P.pb-(P.title+T.h+34*k+r*.3)>=P.minP)break;f*=.93;}
+    lastFit=f;
+    const pt=P.title+T.h+34*k+r*.3;
+    drawBg(c,W,H,state.bg,[W/2,(pt+P.pb)/2]);
+    expTop(c,W,k,pad,P.top,light,true);
+    T.draw(P.title);
+    photoFrame(c,k,pad,pt,W-pad*2,P.pb-pt,light,30*k);
+    if(state.bonus.trim())drawBonusCircle(c,k,pad+r*.85,pt+r*.5,r);
+    const ink=light?'#14163A':'#FFFFFF',loc=state.loc.trim();
+    if(loc){const s=44*k,ic=s*1.1,txt='מיקום: '+loc;icPin(c,W-pad-ic/2,P.loc-s*.36,ic,light?'#5B3FD9':'#3FD6F2');
+      font(c,800,s);c.fillStyle=ink;c.textAlign='right';c.direction='rtl';c.fillText(txt,W-pad-ic-s*.35,P.loc,W-pad*2-ic);}
+    let x=W-pad;const cs=26*k,ch=52*k,cy=loc?P.chips+14*k:P.loc-ch;
+    if(state.promo.trim())x-=drawChip(c,x,cy,ch,cs,state.promo.trim(),{bg:light?'#EDE9FF':'rgba(155,107,255,.2)',col:light?'#5B3FD9':'#D3C6FF'})+12*k;
+    if(state.until.trim())drawChip(c,x,cy,ch,cs,state.until.trim(),{bg:light?'#FDE7F3':'rgba(240,98,192,.2)',col:light?'#C2188F':'#FFA3DA'});
+    drawSubmit(c,k,pad,P.sub[0],W-pad*2,P.sub[1],light,'bar');
+    drawShare(c,k,W/2,P.share,light,base);
+  }
+  function drawExpWide(c,W,H,light){
+    const k=H/900,pad=40,base=BGS[state.bg].base,amount=state.expFocus==='amount';
+    drawBg(c,W,H,state.bg,[W*.25,H*.5]);
+    const px=pad,py=pad,pw=W*.46-pad,ph=H-pad*2;
+    photoFrame(c,k,px,py,pw,ph,light,26*k);
+    if(state.bonus.trim()){
+      if(amount)drawBonusCard(c,k,px+pw*.19,py+ph*.13,pw*.62,ph*.74,light,{x:px,y:py,w:pw,h:ph});
+      else{const r=ph*.27;drawBonusCircle(c,k,px+r+16*k,py+r+16*k,r);}
+    }
+    const cw=W*.5-pad,x0=W-pad-cw,cx=x0+cw/2;
+    const topY=pad*.6,th=expTop(c,W,k,pad,topY,light,!amount,x0);
+    const shareY=H-pad*.6,sh=90*k,subTop=shareY-30*k-26*k-sh,chH=62*k,chTop=subTop-22*k-chH;
+    const tTop=topY+th+26*k,avail=chTop-26*k-tTop;
+    const box={right:W-pad,w:cw,s:96};
+    let f=1,T;for(let n=0;n<16;n++){T=expTitle(c,k,box,'right',light,f);if(T.h<=avail)break;f*=.93;}
+    lastFit=f;
+    T.draw(tTop+Math.max(0,(avail-T.h)/2));
+    expChipsA(c,k,cx,chTop,light,W-pad);
+    drawSubmit(c,k,x0,subTop,cw,sh,light,amount?'card':'bar');
+    drawShare(c,k,cx,shareY,light,base);
+  }
+  function drawRefExp(c,W,H){
+    const light=!!BGS[state.bg].light;
+    if(W/H>1.5)drawExpWide(c,W,H,light);
+    else if(state.expFocus==='photo')drawExpPhoto(c,W,H,light);
+    else drawExpAmount(c,W,H,light);
+  }
+
   function drawRefJob(c,W,H){
     const light=!!BGS[state.bg].light,wide=W/H>1.5,tall=H/W>1.4;
-    const photo=state.usePhoto&&state.photo,panel=photo&&state.photoShape==='rect';
+    const photo=state.usePhoto&&state.photo,bleed=photo&&!wide,panel=false;
     let k,pad,text,align,feat,cta,footY,subj=null;
     if(wide){
       k=H/870;pad=44;align='right';
@@ -3596,24 +3844,25 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
       cta={x:pad,w:W-pad*2,top:ctaTop,h:ch};
       feat={x:pad*.6,w:W-pad*1.2,top:ctaTop-40*k-290*k,bottom:ctaTop-40*k};
       const sTop=H*.075,sH=H*.25;
-      subj=panel?{panel:[pad,sTop,W-pad*2,sH]}:{cx:W/2,cy:sTop+sH/2,s:Math.min(W*.5,sH*.9)};
-      text={right:W-pad,w:W-pad*2,cx:W/2,top:sTop+sH+44*k,bottom:feat.top-40*k};
+      subj=bleed?{bleed:'top'}:{cx:W/2,cy:sTop+sH/2,s:Math.min(W*.5,sH*.9)};
+      text={right:W-pad,w:W-pad*2,cx:W/2,top:bleed?H*.35:sTop+sH+44*k,bottom:feat.top-40*k};
     }else{
       k=W/1200;pad=64*k;align='right';
       footY=H-38*k;const ch=116*k,ctaTop=footY-48*k-24*k-ch;
       cta={x:pad,w:W-pad*2,top:ctaTop,h:ch};
       feat={x:pad*.5,w:W-pad,top:H*.585,bottom:ctaTop-30*k};
       const top=H*.56;
-      subj=panel?{panel:[pad*.55,pad*.55,W*.45,top-pad*.55]}:photo?{cx:W*.26,cy:top*.53,s:W*.38}:{cx:W*.26,cy:top*.48,s:W*.34};
-      text={right:W-pad,w:W*.52-pad*.5,top:pad*.85,bottom:top};
+      subj=bleed?{bleed:'side'}:{cx:W*.26,cy:top*.48,s:W*.34};
+      text=bleed?{right:W*.5,w:W*.5-pad*.7,top:pad*.85,bottom:top}:{right:W-pad,w:W*.52-pad*.5,top:pad*.85,bottom:top};
     }
     text.cx=text.cx||text.right-text.w/2;
     let f=1,lay;for(let n=0;n<16;n++){lay=buildRefText(c,k,text,align,light,f);if(lay.total<=text.bottom-text.top)break;f*=.93;}
     lastFit=f;
-    const objPos=subj?(subj.panel?[subj.panel[0]+subj.panel[2]/2,subj.panel[1]+subj.panel[3]/2]:[subj.cx,subj.cy]):[W*.25,H*.35];
+    const objPos=subj&&subj.bleed?[W*.72,H*.3]:subj?(subj.panel?[subj.panel[0]+subj.panel[2]/2,subj.panel[1]+subj.panel[3]/2]:[subj.cx,subj.cy]):[W*.25,H*.35];
     drawBg(c,W,H,state.bg,objPos);
     if(subj){
-      if(subj.panel)drawPanelPhoto(c,state.photo,...subj.panel,light,k);
+      if(subj.bleed)drawBleed(c,state.photo,W,H,subj.bleed,light,k);
+      else if(subj.panel)drawPanelPhoto(c,state.photo,...subj.panel,light,k);
       else if(photo)drawPhoto(c,state.photo,subj.cx,subj.cy,subj.s,light);
       else drawObject(c,currentObject(),subj.cx,subj.cy,subj.s,light);
     }
@@ -3626,6 +3875,7 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
 
   function drawBanner(c,W,H){
     if(state.type==='refjob'){drawRefJob(c,W,H);return;}
+    if(state.type==='refexp'){drawRefExp(c,W,H);return;}
     const u=Math.min(W,H)/1200,wide=W/H>1.5,tall=H/W>1.4,light=!!BGS[state.bg].light;
     const pad=wide?Math.max(44,64*u*1.6):80*u;
     if(tall){
@@ -3694,6 +3944,7 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
   const hashtag=t=>'#'+t.replace(/[^\p{L}\p{N}_]+/gu,'');
   function defaultCaption(){
     const T=TYPES[state.type],has=k=>T.fields.includes(k);
+    if(state.type==='refexp'){const b=state.bonus.trim();return [[state.role.trim(),state.hl.trim()].filter(Boolean).join(' ').replace(/[.!?]+$/,'')+'.',b?`בונוס של ${b}${isNum(b)?' ₪':''} על כל הפניה${state.bonusSub.trim()?', '+state.bonusSub.trim():''}.`:'',[state.promo.trim(),state.until.trim()].filter(Boolean).join(', '),[state.subLabel.trim(),state.subBrand.trim()].filter(Boolean).join(': ')].filter(Boolean).join(' ');}
     const head=[has('eyebrow')?state.eyebrow.trim():'',state.role.trim(),has('label')?state.label.trim():''].filter(Boolean).join(' ').replace(/[.!?]+$/,'');
     const list=has('list')?state.list.filter(j=>j.t.trim()).map(j=>j.t.trim()).join(' | '):'';
     return [head?head+'.':'',has('desc')?state.desc.trim():'',list].filter(Boolean).join(' ');
@@ -3716,14 +3967,18 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
     if(!state.role.trim())w.push(`חסר ${T.L.role||'כותרת'}.`);
     if(f.includes('list')&&!state.list.some(j=>j.t.trim()))w.push('אין משרות ברשימה.');
     const texts=[f.includes('eyebrow')?state.eyebrow:'',state.role,f.includes('label')?state.label:'',f.includes('desc')?state.desc:'',f.includes('person')?state.person:'',...(f.includes('list')?state.list.map(j=>j.t+' '+(j.s||'')):[])].join(' ');
-    const refTexts=state.type==='refjob'?[state.pre,state.jobno,state.ctaq,state.cta,...state.feats.map(x=>x.t)].join(' '):'';
-    if(REF_TYPES.includes(state.type)&&/₪|ש["״]ח|שקל|מענק|\d\s*(אלף|K\b)/i.test(texts+' '+refTexts+' '+(f.includes('cta')?state.cta:'')))w.push('במודעות חבר מביא חבר לא רושמים סכום או מענק. הסירו אותו מהטקסט.');
+    const refTexts=state.type==='refjob'?[state.pre,state.jobno,state.ctaq,state.cta,...state.feats.map(x=>x.t)].join(' '):state.type==='refexp'?[state.hl,state.bonus,state.bonusTop,state.bonusSub,state.loc,state.promo,state.until,state.subLabel,state.subBrand,state.ctaq,state.cta].join(' '):'';
+    if(state.type==='refjob'&&/₪|ש["״]ח|שקל|מענק|\d\s*(אלף|K\b)/i.test(texts+' '+refTexts+' '+(f.includes('cta')?state.cta:'')))w.push('במודעות חבר מביא חבר לא רושמים סכום או מענק. הסירו אותו מהטקסט.');
+    if(state.type==='refexp'){
+      if(!(state.usePhoto&&state.photo))w.push('בגב אקספרט כדאי להעלות תמונה של המוקד או של העובדים.');
+      if(!state.bonus.trim())w.push('לא מילאתם את סכום הבונוס.');
+    }
     if(state.type==='refjob'){
       if(state.feats.some(x=>x.t.trim().length>40))w.push('אחת הנקודות ארוכה מ-40 תווים ועלולה להיחתך. כדאי לקצר.');
       if(state.size==='wide'&&(state.usePhoto&&state.photo))w.push('בגודל האופקי אין מקום לתמונה, והיא לא מוצגת. בגודל ריבוע או סטורי היא תופיע.');
     }
     if(/\[[^\]]*\]/.test(texts+' '+refTexts))w.push('יש בבאנר טקסט בסוגריים מרובעים, כמו [שם]. השלימו אותו לפני הפרסום.');
-    if(T.jobs&&!state.contact.trim()&&!qrActive())w.push('אין פרטי קשר או QR. הוסיפו דרך להגיש מועמדות.');
+    if(T.jobs&&state.type!=='refexp'&&!state.contact.trim()&&!qrActive())w.push('אין פרטי קשר או QR. הוסיפו דרך להגיש מועמדות.');
     if(f.includes('qr')&&state.qrOn){
       if(!state.qrUrl.trim())w.push('סימנתם QR, אבל עוד לא הדבקתם קישור.');
       else if(!validQr(state.qrUrl))w.push('הקישור ל-QR לא נראה תקין. הדביקו קישור מלא, למשל https://gav.co.il/jobs/');
@@ -3790,6 +4045,11 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
     L.push(`- ${T.L.role||'כותרת'}: ${state.role.trim()||'-'}`);
     if(f.includes('jobno')&&state.jobno.trim())L.push(`- מספר משרה: ${state.jobno.trim()}`);
     if(f.includes('feats')){const fs=state.feats.filter(x=>x.t.trim());if(fs.length)L.push('- נקודות על התפקיד:\n'+fs.map(x=>`  • ${x.t.trim()}`).join('\n'));}
+    if(f.includes('hl')&&state.hl.trim())L.push(`- המשך הכותרת: ${state.hl.trim()}`);
+    if(f.includes('bonus')&&state.bonus.trim())L.push(`- בונוס על הפניה: ${state.bonus.trim()}${/^[\d,.\s]+$/.test(state.bonus.trim())?' ₪':''}${state.bonusSub.trim()?' ('+state.bonusSub.trim()+')':''}`);
+    if(f.includes('loc')&&state.loc.trim())L.push(`- מיקום: ${state.loc.trim()}`);
+    if(f.includes('promo')&&(state.promo.trim()||state.until.trim()))L.push(`- תנאי המבצע: ${[state.promo.trim(),state.until.trim()].filter(Boolean).join(', ')}`);
+    if(f.includes('subLabel')&&(state.subLabel.trim()||state.subBrand.trim()))L.push(`- הגשה: ${[state.subLabel.trim(),state.subBrand.trim()].filter(Boolean).join(': ')}`);
     if(f.includes('ctaq')&&state.ctaq.trim())L.push(`- שאלה לקוראים: ${state.ctaq.trim()}`);
     if(f.includes('label')&&state.label.trim())L.push(`- שורה מתחת למספר: ${state.label.trim()}`);
     if(f.includes('desc')&&state.desc.trim())L.push(`- ${T.L.desc||'תיאור'}: ${state.desc.trim()}`);
@@ -3798,7 +4058,8 @@ const ASSETS={"logoWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABS0AAA
     if(f.includes('list')){const js=state.list.filter(j=>j.t.trim());if(js.length)L.push('- המשרות:\n'+js.map(j=>`  • ${j.t.trim()}${j.s&&j.s.trim()?` (${j.s.trim()})`:''}`).join('\n'));}
     if(f.includes('cta')&&state.cta.trim())L.push(`- הנעה לפעולה: ${state.cta.trim()}`);
     const link=linkFor();if(link)L.push(`- קישור: ${link}`);
-    if(REF_TYPES.includes(state.type))L.push('- זה פוסט חבר מביא חבר: פונים לעובדים ולמכרים שיפנו מועמדים. לא מזכירים סכום, מענק או תגמול על ההפניה.');
+    if(state.type==='refjob')L.push('- זה פוסט חבר מביא חבר של גב צפון: פונים לעובדים ולמכרים שיפנו מועמדים. לא מזכירים סכום, מענק או תגמול על ההפניה.');
+    if(state.type==='refexp')L.push('- זה פוסט חבר מביא חבר של גב אקספרט (מוקדים): פונים לעובדים ולמכרים שיפנו מועמדים למוקד, ומדגישים את הבונוס על הפניה ואת תנאי המבצע.');
     L.push(`- פרטים נוספים: ${state.extra.trim()||'-'}`);
     return L.join('\n');
   }
